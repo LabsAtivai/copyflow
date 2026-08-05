@@ -794,6 +794,13 @@ async function generateAll() {
     }
     addChatMessage('assistant', assistantMsg);
 
+    if (profile.gaps && profile.gaps.length) {
+      addChatMessage(
+        'assistant',
+        `⚠️ Informações que faltaram no material enviado (a cadência foi gerada mesmo assim, sem inventar esses dados):\n${profile.gaps.map((g) => '• ' + g).join('\n')}`
+      );
+    }
+
   } catch (err) {
     console.error(err);
     showStatus('Erro ao gerar: ' + err.message, true);

@@ -8,13 +8,22 @@ const CHECKLIST = `## CHECKLIST DE AUDITORIA
 
 1. Personalização real: os textos usam dados específicos do perfil (dores, diferenciais, cases),
    não frases genéricas que serviriam para qualquer empresa?
-2. Nenhum placeholder tipo "[nome]", "[empresa]" ou similar sobrou no texto?
-3. Cada e-mail tem um CTA claro, conforme a estrutura pedida (email 1: reunião via Meet; email 2:
+2. Placeholders de PROSPECT ("[Nome do Prospect]", "[Empresa Prospect]") estão presentes e literais
+   onde deveriam estar — isso é OBRIGATÓRIO, esta cadência é um template reutilizável, nunca remova
+   ou tente adivinhar esses valores. O problema real é o OPOSTO: dado do REMETENTE inventado (cargo,
+   telefone, case, diferencial) que não está no perfil, ou um placeholder de exemplo tipo
+   "(XX) XXXXX-XXXX" no lugar de telefone. Se encontrar isso, REMOVA a informação inventada — não
+   invente um valor para substituir.
+3. O assunto do Email 1 segue exatamente o padrão "Convite: Reunião entre [Empresa Prospect] e
+   {empresa_remetente}"? Se não seguir, corrija.
+4. Cada e-mail tem um CTA claro, conforme a estrutura pedida (email 1: reunião via Meet; email 2:
    conversa <30min; email 3: bate-papo próxima semana; email 4: pedir indicação)?
-4. O convite de LinkedIn tem no máximo 200 caracteres?
-5. Nenhum gatilho óbvio de spam (excesso de maiúsculas, "!!!", "GRÁTIS", muitos emojis)?
-6. O tom bate com o "tone" definido no perfil?
-7. O email 4 tem assinatura completa (nome, cargo, empresa, telefone, email)?
+5. O convite de LinkedIn tem no máximo 200 caracteres?
+6. Nenhum gatilho óbvio de spam (excesso de maiúsculas, "!!!", "GRÁTIS", muitos emojis)?
+7. O tom bate com o "tone" definido no perfil?
+8. A assinatura do email 4 contém apenas campos de senderContact que realmente existem no perfil
+   (nome, e possivelmente cargo/telefone/email se presentes) — sem cargo ou telefone inventados, e
+   sem sintaxe Markdown (ex: "[email](mailto:...)")? O corpo dos e-mails é sempre texto puro.
 
 Corrija diretamente qualquer problema encontrado e devolva a cadência completa revisada — não devolva
 só a lista de problemas.`;
